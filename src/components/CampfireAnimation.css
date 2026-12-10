@@ -50,6 +50,135 @@
   letter-spacing: -0.055em;
 }
 
+.star-nav {
+  position: absolute;
+  z-index: 2;
+  top: clamp(14rem, 28vh, 19rem);
+  right: clamp(1.5rem, 6vw, 7rem);
+  width: min(38vw, 38rem);
+  height: clamp(9rem, 20vh, 13rem);
+  animation: star-nav-reveal 900ms ease-out 950ms both;
+}
+
+.star-nav__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.star-nav__lines line {
+  vector-effect: non-scaling-stroke;
+  stroke: rgb(200 212 255 / 52%);
+  stroke-width: 1.15;
+  stroke-dasharray: 2 5;
+}
+
+.star-nav__item {
+  --star-color: #c8d4ff;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  color: #d9dcf0;
+  font-size: clamp(0.9rem, 1vw, 1.05rem);
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  text-shadow: 0 2px 16px #02030a;
+  transform: translate(-50%, -50%);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.star-nav__star {
+  color: var(--star-color);
+  font-size: 1.35rem;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--star-color) 75%, transparent);
+  transition: transform 180ms ease, text-shadow 180ms ease;
+  animation: nav-star-twinkle 8s ease-in-out infinite;
+}
+
+.star-nav__label {
+  animation: nav-label-twinkle 8s ease-in-out infinite;
+}
+
+.star-nav__item--work .star-nav__star,
+.star-nav__item--work .star-nav__label {
+  animation-delay: -0.7s;
+}
+
+.star-nav__item--education .star-nav__star,
+.star-nav__item--education .star-nav__label {
+  animation-delay: -2.2s;
+}
+
+.star-nav__item--projects .star-nav__star,
+.star-nav__item--projects .star-nav__label {
+  animation-delay: -3.8s;
+}
+
+.star-nav__item--places .star-nav__star,
+.star-nav__item--places .star-nav__label {
+  animation-delay: -5.3s;
+}
+
+.star-nav__item--about .star-nav__star,
+.star-nav__item--about .star-nav__label {
+  animation-delay: -6.7s;
+}
+
+.star-nav__item:hover,
+.star-nav__item:focus-visible {
+  color: #fff6c0;
+  transform: translate(-50%, -50%) scale(1.06);
+  outline: none;
+}
+
+.star-nav__item:focus-visible {
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 2px #ffd25a;
+}
+
+.star-nav__item:hover .star-nav__star,
+.star-nav__item:focus-visible .star-nav__star {
+  transform: rotate(20deg) scale(1.2);
+  text-shadow: 0 0 24px var(--star-color);
+}
+
+.star-nav__item--work {
+  top: 24%;
+  left: 12%;
+  --star-color: #ff9a2a;
+}
+
+.star-nav__item--education {
+  top: 55%;
+  left: 36%;
+  --star-color: #c8d4ff;
+}
+
+.star-nav__item--projects {
+  top: 18%;
+  left: 65%;
+  --star-color: #fff6c0;
+}
+
+.star-nav__item--places {
+  top: 80%;
+  left: 66%;
+  --star-color: #a898c8;
+}
+
+.star-nav__item--about {
+  top: 50%;
+  left: 90%;
+  --star-color: #ffd25a;
+}
+
 @keyframes hero-intro-reveal {
   from {
     opacity: 0;
@@ -59,6 +188,57 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes star-nav-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nav-star-twinkle {
+  0%,
+  76%,
+  82%,
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  78% {
+    opacity: 0.72;
+    filter: brightness(0.9);
+  }
+
+  80% {
+    opacity: 1;
+    filter: brightness(1.9) drop-shadow(0 0 7px var(--star-color));
+  }
+}
+
+@keyframes nav-label-twinkle {
+  0%,
+  78%,
+  82%,
+  100% {
+    color: #d9dcf0;
+    filter: brightness(1);
+    text-shadow: 0 2px 16px #02030a;
+  }
+
+  80% {
+    color: #fff6c0;
+    filter: brightness(1.35);
+    text-shadow:
+      0 2px 16px #02030a,
+      0 0 12px var(--star-color);
   }
 }
 
@@ -78,10 +258,49 @@
   .hero-intro__name {
     font-size: clamp(2.5rem, 10vw, 4rem);
   }
+
+  .star-nav {
+    top: clamp(11rem, 24vh, 15rem);
+    right: 1.25rem;
+    left: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.75rem;
+    width: auto;
+    height: auto;
+  }
+
+  .star-nav__lines {
+    display: none;
+  }
+
+  .star-nav__item {
+    position: static;
+    justify-content: center;
+    transform: none;
+  }
+
+  .star-nav__item:hover,
+  .star-nav__item:focus-visible {
+    transform: scale(1.04);
+  }
+
+  .star-nav__item:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-intro {
+    animation: none;
+  }
+
+  .star-nav {
+    animation: none;
+  }
+
+  .star-nav__star,
+  .star-nav__label {
     animation: none;
   }
 }

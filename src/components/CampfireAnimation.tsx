@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import './CampfireAnimation.css'
+import { navigationItems } from '../siteNavigation'
 
 const COLS = 100
 const ROWS = 36
@@ -318,6 +319,33 @@ function CampfireAnimation() {
         <span className="hero-intro__greeting">Hi, I'm </span>
         <span className="hero-intro__name">William Blackmore</span>
       </h1>
+
+      <nav className="star-nav" aria-label="Explore the portfolio">
+        <svg
+          className="star-nav__lines"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <line x1="12" y1="24" x2="36" y2="55" />
+          <line x1="36" y1="55" x2="65" y2="18" />
+          <line x1="36" y1="55" x2="66" y2="80" />
+          <line x1="65" y1="18" x2="90" y2="50" />
+          <line x1="66" y1="80" x2="90" y2="50" />
+        </svg>
+
+        {navigationItems.map((item) => (
+          <a
+            className={`star-nav__item star-nav__item--${item.slug}`}
+            href={item.path}
+            key={item.path}
+          >
+            <span className="star-nav__star" aria-hidden="true">✦</span>
+            <span className="star-nav__label">{item.label}</span>
+          </a>
+        ))}
+      </nav>
+
       <canvas
         ref={canvasRef}
         className="campfire-canvas"
