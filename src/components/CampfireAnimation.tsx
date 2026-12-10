@@ -314,7 +314,10 @@ function CampfireAnimation() {
 
   return (
     <main className="campfire-page">
-      <h1 className="sr-only">Campfire under the stars</h1>
+      <h1 className="hero-intro">
+        <span className="hero-intro__greeting">Hi, I'm </span>
+        <span className="hero-intro__name">William Blackmore</span>
+      </h1>
       <canvas
         ref={canvasRef}
         className="campfire-canvas"

@@ -1,4 +1,5 @@
 .campfire-page {
+  position: relative;
   width: 100%;
   min-height: 100svh;
   overflow: hidden;
@@ -6,19 +7,81 @@
 }
 
 .campfire-canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100svh;
 }
 
-.sr-only {
+.hero-intro {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  z-index: 1;
+  top: clamp(5rem, 11vh, 9rem);
+  right: clamp(1.5rem, 6vw, 7rem);
+  max-width: min(52rem, 48vw);
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  text-align: right;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 20px rgb(2 3 10 / 95%),
+    0 0 48px rgb(2 3 10 / 85%);
+  pointer-events: none;
+  animation: hero-intro-reveal 900ms ease-out 350ms both;
+}
+
+.hero-intro__greeting {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #e8e0f8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.hero-intro__name {
+  display: block;
+  font-size: clamp(2.75rem, 4.6vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+@keyframes hero-intro-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-intro {
+    top: clamp(1.5rem, 6vh, 3.5rem);
+    right: 1.25rem;
+    left: 1.25rem;
+    max-width: none;
+    text-align: center;
+  }
+
+  .hero-intro__greeting {
+    font-size: 1rem;
+  }
+
+  .hero-intro__name {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro {
+    animation: none;
+  }
 }
