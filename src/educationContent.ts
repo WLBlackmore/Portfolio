@@ -22,7 +22,7 @@ export const educationContent = {
     {
       src: '/photos/education/mcgill_eclipse.webp',
       alt: 'A crowd gathered on the lawn in front of the Redpath Museum',
-      caption: 'Classes cancelled for solar eclipse',
+      caption: 'Classes cancelled for the solar eclipse',
     },
     {
       src: '/photos/education/mcgill_raptors.webp',
@@ -31,6 +31,7 @@ export const educationContent = {
     },
   ],
   paragraphs: [
-    'Write your education details here.',
+    'I moved to Montreal, Canada in 2022 to start my studies in Software\
+     Engineering at McGill University.',
   ],
 }
