@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import CampfireAnimation from './components/CampfireAnimation'
+import EducationPage from './components/EducationPage'
 import PlaceholderPage from './components/PlaceholderPage'
 import { navigationItems } from './siteNavigation'
 
@@ -14,6 +15,7 @@ function App() {
   }, [page])
 
   if (path === '/') return <CampfireAnimation />
+  if (page?.slug === 'education') return <EducationPage />
   if (page) return <PlaceholderPage />
 
   return <PlaceholderPage />

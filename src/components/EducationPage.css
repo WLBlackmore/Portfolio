@@ -1,0 +1,336 @@
+body:has(.education-page) {
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.education-page) {
+    scroll-behavior: smooth;
+  }
+}
+
+.education-page {
+  background: #02030a;
+}
+
+.education-page__hero {
+  position: relative;
+}
+
+.education-page__intro {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: clamp(2rem, 8svh, 6rem);
+  inset-inline-start: clamp(1.25rem, 6vw, 7rem);
+  max-width: min(42vw, 42rem);
+  text-shadow: 0 2px 20px #02030a;
+}
+
+.education-page__intro h1,
+.education-page__details h2,
+.education-page__projects h2 {
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.education-page__intro h1 {
+  font-size: clamp(2.75rem, 4.6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.education-page__summary {
+  margin: 0.7rem 0 0;
+  color: #e8e0f8;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.education-page__dates {
+  white-space: nowrap;
+}
+
+.education-page__gpa {
+  margin: 0.8rem 0 0;
+  color: #e8e0f8;
+  line-height: 1.5;
+}
+
+.education-page__gpa strong {
+  color: #fff6c0;
+  font-variant-numeric: tabular-nums;
+}
+
+.education-page__honours {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.6rem 0 0;
+  padding-inline-start: 1.1rem;
+  color: #e8e0f8;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.education-page__honours li::marker,
+.education-page__honour-note {
+  color: #b9b8d3;
+}
+
+.education-page__details-link,
+.education-page__project-link {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: #c8d4ff;
+  font-size: 0.9rem;
+  text-underline-offset: 0.25em;
+}
+
+.education-page__project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin-top: 1.2rem;
+}
+
+.education-page__project-links .education-page__project-link {
+  margin-top: 0;
+}
+
+.education-page__nav.star-nav {
+  inset: clamp(2.5rem, 9svh, 6.75rem) clamp(1.25rem, 6vw, 7rem) auto auto;
+  width: min(36vw, 28rem);
+  height: clamp(7rem, 15svh, 9rem);
+  animation: none;
+}
+
+.education-page__nav .star-nav__lines line {
+  stroke: rgb(200 212 255 / 32%);
+}
+
+.education-page__nav .star-nav__star,
+.education-page__nav .star-nav__label {
+  animation: none;
+}
+
+.education-page__nav .star-nav__item {
+  font-size: 0.875rem;
+}
+
+.education-page__nav .star-nav__item[aria-current='page'] {
+  color: #fff6c0;
+  text-shadow: 0 0 15px rgb(200 212 255 / 70%);
+}
+
+.education-page__nav .star-nav__item[aria-current='page'] .star-nav__star {
+  text-shadow: 0 0 18px var(--star-color);
+}
+
+.education-page__scene {
+  --scene-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: var(--scene-height);
+  padding-block: 1rem;
+  place-items: center;
+  overflow: hidden;
+}
+
+.education-page__frame {
+  position: relative;
+  width: 100%;
+  height: min(
+    calc((100vw - 2rem) * 512 / 990),
+    calc(74rem * 512 / 990),
+    calc(var(--scene-height) - clamp(2rem, var(--scene-height) * 0.19, 9rem))
+  );
+}
+
+.education-page__landmark {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: calc(50% + var(--scene-height) / 2);
+}
+
+.education-page__details,
+.education-page__projects {
+  padding: clamp(3.5rem, 9vw, 8rem) clamp(1.25rem, 6vw, 7rem);
+  color: #e8e0f8;
+}
+
+.education-page__details-layout {
+  display: grid;
+  grid-template-areas: 'photos prose';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  max-width: 74rem;
+  margin-inline: auto;
+}
+
+.education-page__prose {
+  grid-area: prose;
+  max-width: 65ch;
+}
+
+.education-page__photos {
+  grid-area: photos;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  width: min(100%, 32rem);
+  padding: 0.6rem;
+}
+
+.education-page__photo {
+  margin: 0;
+  padding: clamp(0.45rem, 0.9vw, 0.85rem);
+  background: #f4eddd;
+  color: #30282b;
+  box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 40%);
+  transform: rotate(-4deg);
+}
+
+.education-page__photo:nth-child(2) {
+  margin-block-start: 1rem;
+  transform: rotate(3deg);
+}
+
+.education-page__photo:nth-child(3) {
+  transform: rotate(2deg);
+}
+
+.education-page__photo:nth-child(4) {
+  margin-block-start: 0.4rem;
+  transform: rotate(-3deg);
+}
+
+.education-page__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 65%;
+  background: #ded4c2;
+}
+
+.education-page__photo figcaption {
+  min-height: 2.6rem;
+  padding: 0.65rem 0.2rem 0.2rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.education-page__details h2,
+.education-page__projects h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+.education-page__prose p,
+.education-page__project p {
+  margin: 1.1rem 0 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.education-page__projects {
+  border-top: 1px solid rgb(200 212 255 / 15%);
+}
+
+.education-page__projects-layout {
+  max-width: 74rem;
+  margin-inline: auto;
+}
+
+.education-page__project {
+  margin-top: 2rem;
+}
+
+.education-page__project + .education-page__project {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid rgb(200 212 255 / 15%);
+}
+
+.education-page__project h3 {
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 400;
+}
+
+.education-page__project p {
+  max-width: 65ch;
+}
+
+.education-page__market-chart .grid-animation__frame {
+  padding: clamp(0.65rem, 1.4vw, 1.15rem);
+}
+
+.education-page__projects-note {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  color: #b9b8d3;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .education-page__details-layout {
+    grid-template-areas: 'prose' 'photos';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .education-page__photos {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 850px), (max-height: 600px) {
+  .education-page__intro {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    padding: 2rem 1.25rem 0.5rem;
+  }
+
+  .education-page__scene {
+    --scene-height: max(65svh, 20rem);
+  }
+
+  .education-page__nav.star-nav {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.25rem;
+    width: auto;
+    height: auto;
+    margin: 0.75rem 1.25rem 0;
+  }
+
+  .education-page__nav .star-nav__lines {
+    display: none;
+  }
+
+  .education-page__nav .star-nav__item {
+    position: static;
+    padding-inline: 0.45rem;
+    transform: none;
+  }
+
+  .education-page__nav .star-nav__item:hover,
+  .education-page__nav .star-nav__item:focus-visible {
+    transform: none;
+  }
+}

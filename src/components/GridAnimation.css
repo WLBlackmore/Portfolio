@@ -1,0 +1,16 @@
+.grid-animation {
+  margin: 1.75rem 0 0;
+}
+
+.grid-animation__frame {
+  overflow-x: auto;
+  border: 1px solid rgb(200 212 255 / 18%);
+}
+
+.grid-animation__frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
