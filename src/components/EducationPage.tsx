@@ -385,9 +385,20 @@ function EducationPage() {
               I developed a transfer learning approach for a custom image classification task using Meta’s DINOv3
               vision transformer as the backbone. The model achieved <strong>99.34% validation accuracy</strong>.
             </p>
-            <a className="education-page__project-link" href="https://github.com/Jacoba91/ECSE-551-A2">
-              View on GitHub <span aria-hidden="true">↗</span>
-            </a>
+            <div className="education-page__project-links">
+              <a className="education-page__project-link" href="https://github.com/Jacoba91/ECSE-551-A2">
+                View on GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                className="education-page__project-link"
+                href="/reports/education/VisionReport.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Paper for image classification (opens in a new tab)"
+              >
+                View Paper <span aria-hidden="true">↗</span>
+              </a>
+            </div>
             <GridAnimation
               createAnimation={createNeuralForwardPass}
               meta={neuralMeta}
@@ -411,9 +422,9 @@ function EducationPage() {
                 href="/reports/education/ForecastingReport.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View report (opens in a new tab)"
+                aria-label="View Paper for trading regression (opens in a new tab)"
               >
-                View Report <span aria-hidden="true">↗</span>
+                View Paper <span aria-hidden="true">↗</span>
               </a>
             </div>
             <GridAnimation
