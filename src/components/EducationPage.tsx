@@ -41,6 +41,7 @@ function drawLandmark(
   drawingHeight: number,
   litWindows: ReadonlySet<string>,
   flagPose: number,
+  skyTime: number | null,
 ) {
   type Cell = { glyph: string; color: string }
   const cells = new Map<number, Cell>()
@@ -89,7 +90,7 @@ function drawLandmark(
   }
 
   // Give each strip of sky a star so wide screens stay evenly filled.
-  const starCount = Math.ceil(columns / 5)
+  const starCount = Math.ceil(columns / 4)
   const bandWidth = (columns - 2) / starCount
   let starSeed = 17
   const nextStarValue = () => {
@@ -97,20 +98,28 @@ function drawLandmark(
     return starSeed / 0x100000000
   }
 
+  const drawStar = (x: number, y: number, glyph: string, color: string, phase: number) => {
+    const pulse = skyTime === null ? 0 : Math.sin(skyTime * 2.2 + phase)
+    if (pulse > 0.82) put(x, y, glyph === '·' ? '•' : '✦', '#c8d4ff')
+    else if (pulse < -0.82) put(x, y, '·', '#505a7b')
+    else put(x, y, glyph, color)
+  }
+
   for (let i = 0; i < starCount; i++) {
     const x = 1 - sideMargin + Math.floor((i + nextStarValue()) * bandWidth)
     const y = Math.floor(nextStarValue() * 16)
     if (x >= 33 && x <= 41) continue
 
-    if (i % 8 === 1) put(x, y, '✦', '#a898c8')
-    else if (i % 4 === 2) put(x, y, '•', '#8594bc')
-    else put(x, y, '·', '#68739c')
+    const phase = i * 2.4
+    if (i % 8 === 1) drawStar(x, y, '✦', '#a898c8', phase)
+    else if (i % 4 === 2) drawStar(x, y, '•', '#8594bc', phase)
+    else drawStar(x, y, '·', '#68739c', phase)
   }
-  put(11, 8, '✦', '#a898c8')
-  put(59, 6, '✦', '#c8d4ff')
+  drawStar(11, 8, '✦', '#a898c8', 0.8)
+  drawStar(59, 6, '✦', '#c8d4ff', 3.5)
   for (const [fraction, y] of [[0.06, 3], [0.22, 14], [0.39, 1], [0.67, 12], [0.93, 5]]) {
     const column = Math.floor((columns - 1) * fraction)
-    if (!cells.has(y * columns + column)) put(column - sideMargin, y, '·', '#68739c')
+    if (!cells.has(y * columns + column)) drawStar(column - sideMargin, y, '·', '#68739c', y)
   }
 
   // Low wings behind the taller central block.
@@ -226,9 +235,21 @@ function EducationPage() {
     let lightTimer: number | undefined
     let flagTimer: number | undefined
     let flagPose = 0
+    let starFrame = 0
+    let previousStarFrame = -Infinity
 
-    const redraw = () => {
-      if (sceneSize) drawLandmark(context, sceneSize.width, sceneSize.height, litWindows, flagPose)
+    const redraw = (time = performance.now()) => {
+      if (!sceneSize) return
+      const skyTime = reducedMotion.matches ? null : time / 1000
+      drawLandmark(context, sceneSize.width, sceneSize.height, litWindows, flagPose, skyTime)
+    }
+
+    const animateStars = (time: number) => {
+      if (time - previousStarFrame >= 1000 / 15) {
+        redraw(time)
+        previousStarFrame = time
+      }
+      starFrame = window.requestAnimationFrame(animateStars)
     }
 
     const scheduleLightChange = () => {
@@ -258,10 +279,14 @@ function EducationPage() {
     const syncMotionPreference = () => {
       window.clearTimeout(lightTimer)
       window.clearTimeout(flagTimer)
-      if (reducedMotion.matches && flagPose !== 0) {
+      window.cancelAnimationFrame(starFrame)
+      if (reducedMotion.matches) {
         flagPose = 0
         redraw()
+        return
       }
+      previousStarFrame = -Infinity
+      starFrame = window.requestAnimationFrame(animateStars)
       scheduleLightChange()
       scheduleFlagWave()
     }
@@ -291,6 +316,7 @@ function EducationPage() {
       reducedMotion.removeEventListener('change', syncMotionPreference)
       window.clearTimeout(lightTimer)
       window.clearTimeout(flagTimer)
+      window.cancelAnimationFrame(starFrame)
     }
   }, [])
 
