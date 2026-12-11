@@ -1,0 +1,22 @@
+.education-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh;
+  padding-block: 1rem;
+  place-items: center;
+  background: #02030a;
+}
+
+.education-page__frame {
+  position: relative;
+  width: 100%;
+  height: min(calc((100vw - 2rem) * 512 / 990), calc(74rem * 512 / 990), calc(100svh - clamp(2rem, 19svh, 9rem)));
+}
+
+.education-page__landmark {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: calc(50% + 50svh);
+}

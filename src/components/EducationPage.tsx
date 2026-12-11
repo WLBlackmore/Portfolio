@@ -1,0 +1,225 @@
+import { useEffect, useRef } from 'react'
+import './EducationPage.css'
+
+const landmarkColumns = 75
+const cellWidth = 10
+const cellHeight = 16
+const sceneHeight = 32 * cellHeight
+const ink = '#02030a'
+const shadow = '#161521'
+const stone = ['#3e3542', '#6d5b62', '#a08a83', '#d0b59a']
+const trim = '#edd1aa'
+const amber = '#e6a459'
+const cobblestones = ['#353341', '#45414d', '#514955', '#625654']
+const outerTreeShapes = [
+  [0, 1, 1, 2, 1, 2, 3, 2, 3, 4],
+  [0, 0, 1, 1, 2, 1, 2, 3, 2, 3, 4, 3, 4, 5],
+  [0, 1, 1, 2, 1, 2, 3, 4],
+]
+
+function drawLandmark(context: CanvasRenderingContext2D, sceneWidth: number, drawingHeight: number) {
+  type Cell = { glyph: string; color: string }
+  const cells = new Map<number, Cell>()
+  const sideMargin = Math.max(0, Math.ceil((sceneWidth / cellWidth - landmarkColumns) / 2))
+  const columns = landmarkColumns + sideMargin * 2
+  const offsetX = (sceneWidth - columns * cellWidth) / 2
+
+  const put = (x: number, y: number, glyph: string, color: string) => {
+    const column = x + sideMargin
+    if (column >= 0 && column < columns) cells.set(y * columns + column, { glyph, color })
+  }
+
+  const fill = (left: number, top: number, width: number, height: number, glyph: string, color: string) => {
+    for (let y = top; y < top + height; y++) {
+      for (let x = left; x < left + width; x++) put(x, y, glyph, color)
+    }
+  }
+
+  const masonry = (left: number, top: number, width: number, height: number, lit: boolean) => {
+    for (let y = top; y < top + height; y++) {
+      for (let x = left; x < left + width; x++) {
+        const joint = (x + (y % 2) * 2) % 5 === 0
+        const light = lit && Math.abs(x - 37) < 16 ? 3 : 2
+        put(x, y, joint ? '▒' : '▓', stone[joint ? light - 1 : light])
+      }
+    }
+  }
+
+  const window = (x: number, y: number, width: number, height: number, lit = false) => {
+    fill(x, y, width, height, '█', shadow)
+    fill(x + 1, y + 1, width - 2, height - 1, '▒', lit ? amber : '#535166')
+    fill(x, y + height, width, 1, '▀', stone[3])
+  }
+
+  const evergreen = (x: number, base: number, branches: number[]) => {
+    const top = base - branches.length
+    const litSide = Math.sign(37 - x)
+
+    fill(x, base - 2, 1, 3, '│', '#51404a')
+    branches.forEach((halfWidth, row) => {
+      fill(x - halfWidth, top + row, halfWidth * 2 + 1, 1, '█', '#181e2b')
+      put(x + halfWidth * litSide, top + row, '▓', '#38434b')
+      if (halfWidth > 1) put(x + litSide, top + row, '▒', '#303b43')
+    })
+  }
+
+  // Give each strip of sky a star so wide screens stay evenly filled.
+  const starCount = Math.ceil(columns / 5)
+  const bandWidth = (columns - 2) / starCount
+  let starSeed = 17
+  const nextStarValue = () => {
+    starSeed = (Math.imul(starSeed, 1664525) + 1013904223) >>> 0
+    return starSeed / 0x100000000
+  }
+
+  for (let i = 0; i < starCount; i++) {
+    const x = 1 - sideMargin + Math.floor((i + nextStarValue()) * bandWidth)
+    const y = Math.floor(nextStarValue() * 16)
+    if (x >= 33 && x <= 41) continue
+
+    if (i % 8 === 1) put(x, y, '✦', '#a898c8')
+    else if (i % 4 === 2) put(x, y, '•', '#8594bc')
+    else put(x, y, '·', '#68739c')
+  }
+  put(11, 8, '✦', '#a898c8')
+  put(59, 6, '✦', '#c8d4ff')
+
+  // Low wings behind the taller central block.
+  for (const left of [-2, 56]) {
+    const width = 21
+    masonry(left, 21, width, 8, false)
+    fill(left - 1, 20, width + 2, 1, '▄', stone[1])
+    fill(left - 1, 21, width + 2, 1, '▀', stone[3])
+    for (const x of [left + 3, left + 9, left + 15]) window(x, 23, 3, 3)
+    fill(left, 28, width, 1, '▄', stone[1])
+  }
+
+  masonry(14, 17, 47, 12, true)
+  fill(13, 16, 49, 1, '▄', trim)
+  fill(14, 17, 47, 1, '▀', stone[1])
+  fill(14, 22, 47, 1, '▄', stone[1])
+  fill(14, 28, 47, 1, '▄', stone[1])
+
+  // The cupola sits behind the peak of the pediment.
+  fill(32, 11, 11, 2, '█', stone[1])
+  fill(33, 9, 9, 3, '▓', stone[2])
+  fill(32, 9, 11, 1, '▀', trim)
+  for (const x of [34, 37, 40]) fill(x, 9, 1, 2, '▓', '#b76557')
+  fill(33, 8, 9, 1, '▄', stone[1])
+  fill(34, 7, 7, 1, '▄', '#383347')
+  fill(36, 6, 3, 1, '▄', '#514756')
+  fill(37, 1, 1, 6, '│', stone[3])
+  put(37, 1, '╷', trim)
+  put(36, 2, '▓', '#b3454c')
+  fill(34, 3, 3, 1, '▓', '#b3454c')
+  fill(34, 4, 3, 1, '▓', '#f3e3d1')
+  put(33, 4, '▄', '#f3e3d1')
+
+  for (let y = 12; y <= 16; y++) {
+    const halfWidth = (y - 12) * 3 + 1
+    fill(37 - halfWidth, y, halfWidth * 2 + 1, 1, '▓', stone[2])
+    fill(37 - halfWidth, y, 3, 1, '▄', trim)
+    fill(37 + halfWidth - 2, y, 3, 1, '▄', trim)
+  }
+  fill(23, 16, 29, 1, '▀', trim)
+
+  for (const x of [18, 27, 36, 45, 54]) window(x, 18, 3, 3)
+  for (const x of [18, 54]) window(x, 24, 3, 3)
+
+  // Portico, recessed doorway and steps.
+  fill(25, 22, 25, 1, '▄', trim)
+  fill(26, 23, 23, 1, '▀', stone[2])
+  fill(27, 24, 21, 4, '▓', stone[1])
+  for (const x of [27, 32, 41, 46]) fill(x, 24, 2, 4, '▓', stone[3])
+  fill(35, 24, 5, 4, '█', shadow)
+  fill(36, 25, 3, 3, '▓', amber)
+  fill(37, 25, 1, 3, '│', '#69493a')
+  fill(28, 28, 19, 1, '▄', stone[2])
+  fill(25, 29, 25, 1, '▀', stone[1])
+  fill(-sideMargin, 30, columns, 1, '░', '#292236')
+
+  // Stagger the stones and widen the path from the steps into the foreground.
+  const pathStart = 30
+  const pathEnd = Math.ceil(drawingHeight / cellHeight) - 1
+  for (let y = pathStart; y <= pathEnd; y++) {
+    const course = y - pathStart
+    const depth = course / Math.max(1, pathEnd - pathStart)
+    const halfWidth = 9 + Math.round(depth * 18)
+    const span = 3 + Math.floor(depth * 2)
+
+    for (let x = 37 - halfWidth; x <= 37 + halfWidth; x++) {
+      const distance = Math.abs(x - 37)
+      const staggered = x + (course % 2) * 2
+      const joint = staggered % span === 0
+      const tone = (Math.floor(staggered / span) + course * 2) % 3
+      const warm = course < 3 && distance < 5
+      const glyph = joint || distance === halfWidth ? '░' : '▓'
+      put(x, y, glyph, cobblestones[warm ? 3 : tone])
+    }
+  }
+
+  // Continue the trees beyond the visible bounds so the edges crop naturally.
+  for (let x = -14, tree = 0; x >= -sideMargin - 5; x -= 7, tree++) {
+    evergreen(x, 29, outerTreeShapes[tree % outerTreeShapes.length])
+    evergreen(landmarkColumns - 1 - x, 29, outerTreeShapes[(tree + 1) % outerTreeShapes.length])
+  }
+
+  // Foreground trees overlap the outer edges of the wings.
+  evergreen(-7, 29, [0, 1, 1, 2, 1, 2, 3])
+  evergreen(2, 30, [0, 1, 1, 2, 1, 2, 3, 2, 3, 4])
+  evergreen(70, 30, [0, 0, 1, 2, 1, 2, 3, 2, 3, 4, 3])
+  evergreen(81, 29, [0, 1, 1, 2, 1, 2, 2, 3])
+
+  context.fillStyle = ink
+  context.fillRect(0, 0, sceneWidth, drawingHeight)
+  context.font = `${cellHeight}px "SFMono-Regular", Consolas, "Liberation Mono", monospace`
+  context.textBaseline = 'top'
+  for (const [index, { glyph, color }] of cells) {
+    context.fillStyle = color
+    context.fillText(glyph, offsetX + (index % columns) * cellWidth, Math.floor(index / columns) * cellHeight)
+  }
+}
+
+function EducationPage() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const frame = canvas?.parentElement
+    const context = canvas?.getContext('2d')
+    if (!canvas || !frame || !context) return
+
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      const frameHeight = frame.getBoundingClientRect().height
+      if (width === 0 || height === 0 || frameHeight === 0) return
+
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+      const scale = frameHeight / sceneHeight
+      const sceneWidth = width / scale
+      const drawingHeight = height / scale
+      canvas.width = Math.round(width * pixelRatio)
+      canvas.height = Math.round(height * pixelRatio)
+      context.setTransform(canvas.width / sceneWidth, 0, 0, canvas.height / drawingHeight, 0, 0)
+      drawLandmark(context, sceneWidth, drawingHeight)
+    })
+
+    observer.observe(canvas)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <main className="education-page">
+      <div className="education-page__frame">
+        <canvas
+          ref={canvasRef}
+          className="education-page__landmark"
+          role="img"
+          aria-label="Block-character illustration of a stone campus landmark at night, with a red-and-white flag, evergreens, and a cobblestone path leading from the entrance."
+        />
+      </div>
+    </main>
+  )
+}
+
+export default EducationPage
