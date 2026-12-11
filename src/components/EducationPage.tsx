@@ -356,11 +356,21 @@ function EducationPage() {
         </div>
       </div>
       <section className="education-page__details" id="education-details" aria-labelledby="education-details-title">
-        <div className="education-page__prose">
-          <h2 id="education-details-title">Education details</h2>
-          {educationContent.paragraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+        <div className="education-page__details-layout">
+          <div className="education-page__prose">
+            <h2 id="education-details-title">Education details</h2>
+            {educationContent.paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="education-page__photos">
+            {educationContent.photos.map(({ src, alt, caption }) => (
+              <figure className="education-page__photo" key={src}>
+                <img src={src} alt={alt} width={1440} height={1920} loading="lazy" decoding="async" />
+                <figcaption>{caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
     </main>
