@@ -2,6 +2,12 @@ body:has(.education-page) {
   overflow-y: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.education-page) {
+    scroll-behavior: smooth;
+  }
+}
+
 .education-page {
   background: #02030a;
 }
