@@ -31,7 +31,8 @@ export const educationContent = {
     },
   ],
   paragraphs: [
-    'I moved to Montreal, Canada in 2022 to start my studies in Software\
-     Engineering at McGill University.',
+    'I moved to Montréal in 2022 to study Software Engineering at McGill University. Between the late nights and early mornings, I learned a lot more than how to engineer software.',
+    'I’m proud of the academic record I built at McGill and the steady work that went into it. My coursework in machine learning, computer vision, and deep learning stood out to me, and those are the areas I’d like to keep exploring.',
+    'Some of my favourite memories from McGill are about the people I had the priviledge of meeting here. I’m grateful for the friends I made, the classmates I learned from, and the moments we shared outside the classroom.',
   ],
 }

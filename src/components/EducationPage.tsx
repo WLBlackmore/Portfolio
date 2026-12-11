@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
+import createCandlestickChart, { meta as candlestickMeta } from '../animations/candlestick-chart.js'
+import createNeuralForwardPass, { meta as neuralMeta } from '../animations/neural-forward-pass.js'
 import { educationContent } from '../educationContent'
 import ConstellationNav from './ConstellationNav'
+import GridAnimation from './GridAnimation'
 import './EducationPage.css'
 
 const landmarkColumns = 75
@@ -371,6 +374,45 @@ function EducationPage() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="education-page__projects" id="notable-projects" aria-labelledby="notable-projects-title">
+        <div className="education-page__projects-layout">
+          <h2 id="notable-projects-title">Notable Projects</h2>
+          <article className="education-page__project">
+            <h3>Image Classification with Transfer Learning</h3>
+            <p>
+              I developed a transfer learning approach for a custom image classification task using Meta’s DINOv3
+              vision transformer as the backbone. The model achieved <strong>99.34% validation accuracy</strong>.
+            </p>
+            <a className="education-page__project-link" href="https://github.com/Jacoba91/ECSE-551-A2">
+              View on GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <GridAnimation
+              createAnimation={createNeuralForwardPass}
+              meta={neuralMeta}
+              label="Neural network diagram"
+              description="Pixel drawings of a cat, dog, truck, and car pass through layers of a neural network to illustrate an image classification prediction."
+            />
+          </article>
+          <article className="education-page__project">
+            <h3>Multi-Regime Trading Regression</h3>
+            <p>
+              I built a ridge regression model to predict next-day volatility-adjusted stock returns across different market regimes.
+              The market-neutral strategy achieved an <strong>annualized Sharpe ratio of 2.096 with an estimated holding period of 1.23 trading days</strong> in a held-out
+              backtest from 2011 to 2013.
+            </p>
+            <a className="education-page__project-link" href="https://github.com/WLBlackmore/ECSE-551-A1">
+              View on GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <GridAnimation
+              createAnimation={createCandlestickChart}
+              meta={candlestickMeta}
+              className="education-page__market-chart"
+              label="Candlestick chart"
+              description="A scrolling chart of simulated prices with green and red candlesticks, volume bars, and a price marker for the newest candle."
+            />
+          </article>
         </div>
       </section>
     </main>

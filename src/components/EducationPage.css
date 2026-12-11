@@ -20,7 +20,8 @@ body:has(.education-page) {
 }
 
 .education-page__intro h1,
-.education-page__details h2 {
+.education-page__details h2,
+.education-page__projects h2 {
   margin: 0;
   color: #fff6c0;
   font-family: Georgia, 'Times New Roman', serif;
@@ -72,7 +73,8 @@ body:has(.education-page) {
   color: #b9b8d3;
 }
 
-.education-page__details-link {
+.education-page__details-link,
+.education-page__project-link {
   display: inline-block;
   margin-top: 1.2rem;
   color: #c8d4ff;
@@ -137,7 +139,8 @@ body:has(.education-page) {
   height: calc(50% + var(--scene-height) / 2);
 }
 
-.education-page__details {
+.education-page__details,
+.education-page__projects {
   padding: clamp(3.5rem, 9vw, 8rem) clamp(1.25rem, 6vw, 7rem);
   color: #e8e0f8;
 }
@@ -210,15 +213,52 @@ body:has(.education-page) {
   overflow-wrap: anywhere;
 }
 
-.education-page__details h2 {
+.education-page__details h2,
+.education-page__projects h2 {
   font-size: clamp(2rem, 4vw, 3.5rem);
   letter-spacing: -0.035em;
 }
 
-.education-page__prose p {
+.education-page__prose p,
+.education-page__project p {
   margin: 1.1rem 0 0;
   line-height: 1.8;
   overflow-wrap: anywhere;
+}
+
+.education-page__projects {
+  border-top: 1px solid rgb(200 212 255 / 15%);
+}
+
+.education-page__projects-layout {
+  max-width: 74rem;
+  margin-inline: auto;
+}
+
+.education-page__project {
+  margin-top: 2rem;
+}
+
+.education-page__project + .education-page__project {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid rgb(200 212 255 / 15%);
+}
+
+.education-page__project h3 {
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 400;
+}
+
+.education-page__project p {
+  max-width: 65ch;
+}
+
+.education-page__market-chart .grid-animation__frame {
+  padding: clamp(0.65rem, 1.4vw, 1.15rem);
 }
 
 @media (max-width: 760px) {
