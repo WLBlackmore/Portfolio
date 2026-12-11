@@ -16,8 +16,23 @@ const outerTreeShapes = [
   [0, 0, 1, 1, 2, 1, 2, 3, 2, 3, 4, 3, 4, 5],
   [0, 1, 1, 2, 1, 2, 3, 4],
 ]
+const wingStarts = [-2, 56]
+const upperWindowColumns = [18, 27, 36, 45, 54]
+const lowerWindowColumns = [18, 54]
+const windowId = (x: number, y: number) => `${x},${y}`
+const animatedWindowIds = [
+  ...upperWindowColumns.map((x) => windowId(x, 18)),
+  ...lowerWindowColumns.map((x) => windowId(x, 24)),
+  // The middle window of each wing is visible between the trees and the façade.
+  ...wingStarts.map((left) => windowId(left + 9, 23)),
+]
 
-function drawLandmark(context: CanvasRenderingContext2D, sceneWidth: number, drawingHeight: number) {
+function drawLandmark(
+  context: CanvasRenderingContext2D,
+  sceneWidth: number,
+  drawingHeight: number,
+  litWindows: ReadonlySet<string>,
+) {
   type Cell = { glyph: string; color: string }
   const cells = new Map<number, Cell>()
   const sideMargin = Math.max(0, Math.ceil((sceneWidth / cellWidth - landmarkColumns) / 2))
@@ -45,7 +60,8 @@ function drawLandmark(context: CanvasRenderingContext2D, sceneWidth: number, dra
     }
   }
 
-  const window = (x: number, y: number, width: number, height: number, lit = false) => {
+  const drawWindow = (x: number, y: number, width: number, height: number) => {
+    const lit = litWindows.has(windowId(x, y))
     fill(x, y, width, height, '█', shadow)
     fill(x + 1, y + 1, width - 2, height - 1, '▒', lit ? amber : '#535166')
     fill(x, y + height, width, 1, '▀', stone[3])
@@ -85,12 +101,12 @@ function drawLandmark(context: CanvasRenderingContext2D, sceneWidth: number, dra
   put(59, 6, '✦', '#c8d4ff')
 
   // Low wings behind the taller central block.
-  for (const left of [-2, 56]) {
+  for (const left of wingStarts) {
     const width = 21
     masonry(left, 21, width, 8, false)
     fill(left - 1, 20, width + 2, 1, '▄', stone[1])
     fill(left - 1, 21, width + 2, 1, '▀', stone[3])
-    for (const x of [left + 3, left + 9, left + 15]) window(x, 23, 3, 3)
+    for (const x of [left + 3, left + 9, left + 15]) drawWindow(x, 23, 3, 3)
     fill(left, 28, width, 1, '▄', stone[1])
   }
 
@@ -123,8 +139,8 @@ function drawLandmark(context: CanvasRenderingContext2D, sceneWidth: number, dra
   }
   fill(23, 16, 29, 1, '▀', trim)
 
-  for (const x of [18, 27, 36, 45, 54]) window(x, 18, 3, 3)
-  for (const x of [18, 54]) window(x, 24, 3, 3)
+  for (const x of upperWindowColumns) drawWindow(x, 18, 3, 3)
+  for (const x of lowerWindowColumns) drawWindow(x, 24, 3, 3)
 
   // Portico, recessed doorway and steps.
   fill(25, 22, 25, 1, '▄', trim)
@@ -189,6 +205,33 @@ function EducationPage() {
     const context = canvas?.getContext('2d')
     if (!canvas || !frame || !context) return
 
+    const litWindows = new Set<string>()
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let sceneSize: { width: number; height: number } | undefined
+    let lightTimer: number | undefined
+
+    const redraw = () => {
+      if (sceneSize) drawLandmark(context, sceneSize.width, sceneSize.height, litWindows)
+    }
+
+    const scheduleLightChange = () => {
+      if (reducedMotion.matches) return
+
+      const delay = 2000 + Math.random() * 3000
+      lightTimer = window.setTimeout(() => {
+        const id = animatedWindowIds[Math.floor(Math.random() * animatedWindowIds.length)]
+        if (litWindows.has(id)) litWindows.delete(id)
+        else litWindows.add(id)
+        redraw()
+        scheduleLightChange()
+      }, delay)
+    }
+
+    const syncMotionPreference = () => {
+      window.clearTimeout(lightTimer)
+      scheduleLightChange()
+    }
+
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
       const frameHeight = frame.getBoundingClientRect().height
@@ -201,11 +244,19 @@ function EducationPage() {
       canvas.width = Math.round(width * pixelRatio)
       canvas.height = Math.round(height * pixelRatio)
       context.setTransform(canvas.width / sceneWidth, 0, 0, canvas.height / drawingHeight, 0, 0)
-      drawLandmark(context, sceneWidth, drawingHeight)
+      sceneSize = { width: sceneWidth, height: drawingHeight }
+      redraw()
     })
 
     observer.observe(canvas)
-    return () => observer.disconnect()
+    reducedMotion.addEventListener('change', syncMotionPreference)
+    scheduleLightChange()
+
+    return () => {
+      observer.disconnect()
+      reducedMotion.removeEventListener('change', syncMotionPreference)
+      window.clearTimeout(lightTimer)
+    }
   }, [])
 
   return (
