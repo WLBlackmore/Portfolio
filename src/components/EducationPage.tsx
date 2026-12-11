@@ -11,6 +11,12 @@ const stone = ['#3e3542', '#6d5b62', '#a08a83', '#d0b59a']
 const trim = '#edd1aa'
 const amber = '#e6a459'
 const cobblestones = ['#353341', '#45414d', '#514955', '#625654']
+// Vertical offsets for the four flag columns, from the loose end to the pole.
+const flagPoses = [
+  [0, 0, 0, 0],
+  [-1, -1, -1, 0],
+  [-1, -1, 0, 0],
+]
 const outerTreeShapes = [
   [0, 1, 1, 2, 1, 2, 3, 2, 3, 4],
   [0, 0, 1, 1, 2, 1, 2, 3, 2, 3, 4, 3, 4, 5],
@@ -32,6 +38,7 @@ function drawLandmark(
   sceneWidth: number,
   drawingHeight: number,
   litWindows: ReadonlySet<string>,
+  flagPose: number,
 ) {
   type Cell = { glyph: string; color: string }
   const cells = new Map<number, Cell>()
@@ -127,9 +134,11 @@ function drawLandmark(
   fill(37, 1, 1, 6, '│', stone[3])
   put(37, 1, '╷', trim)
   put(36, 2, '▓', '#b3454c')
-  fill(34, 3, 3, 1, '▓', '#b3454c')
-  fill(34, 4, 3, 1, '▓', '#f3e3d1')
-  put(33, 4, '▄', '#f3e3d1')
+  flagPoses[flagPose].forEach((offset, column) => {
+    const x = 33 + column
+    if (column > 0) put(x, 3 + offset, '▓', '#b3454c')
+    put(x, 4 + offset, column === 0 ? '▄' : '▓', '#f3e3d1')
+  })
 
   for (let y = 12; y <= 16; y++) {
     const halfWidth = (y - 12) * 3 + 1
@@ -209,9 +218,11 @@ function EducationPage() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let sceneSize: { width: number; height: number } | undefined
     let lightTimer: number | undefined
+    let flagTimer: number | undefined
+    let flagPose = 0
 
     const redraw = () => {
-      if (sceneSize) drawLandmark(context, sceneSize.width, sceneSize.height, litWindows)
+      if (sceneSize) drawLandmark(context, sceneSize.width, sceneSize.height, litWindows, flagPose)
     }
 
     const scheduleLightChange = () => {
@@ -227,9 +238,26 @@ function EducationPage() {
       }, delay)
     }
 
+    const scheduleFlagWave = () => {
+      if (reducedMotion.matches) return
+
+      const delay = flagPose === 0 ? 2500 + Math.random() * 2500 : 260
+      flagTimer = window.setTimeout(() => {
+        flagPose = (flagPose + 1) % flagPoses.length
+        redraw()
+        scheduleFlagWave()
+      }, delay)
+    }
+
     const syncMotionPreference = () => {
       window.clearTimeout(lightTimer)
+      window.clearTimeout(flagTimer)
+      if (reducedMotion.matches && flagPose !== 0) {
+        flagPose = 0
+        redraw()
+      }
       scheduleLightChange()
+      scheduleFlagWave()
     }
 
     const observer = new ResizeObserver(([entry]) => {
@@ -250,12 +278,13 @@ function EducationPage() {
 
     observer.observe(canvas)
     reducedMotion.addEventListener('change', syncMotionPreference)
-    scheduleLightChange()
+    syncMotionPreference()
 
     return () => {
       observer.disconnect()
       reducedMotion.removeEventListener('change', syncMotionPreference)
       window.clearTimeout(lightTimer)
+      window.clearTimeout(flagTimer)
     }
   }, [])
 
