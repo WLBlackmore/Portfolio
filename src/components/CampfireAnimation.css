@@ -17,7 +17,7 @@
 .hero-intro {
   position: absolute;
   z-index: 1;
-  top: clamp(5rem, 11vh, 9rem);
+  top: clamp(3rem, 7vh, 7rem);
   right: clamp(1.5rem, 6vw, 7rem);
   max-width: min(52rem, 48vw);
   margin: 0;
@@ -53,7 +53,7 @@
 .star-nav {
   position: absolute;
   z-index: 2;
-  top: clamp(14rem, 28vh, 19rem);
+  top: clamp(11.5rem, 23vh, 16.5rem);
   right: clamp(1.5rem, 6vw, 7rem);
   width: min(38vw, 38rem);
   height: clamp(9rem, 20vh, 13rem);
