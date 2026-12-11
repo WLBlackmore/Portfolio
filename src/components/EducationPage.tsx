@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { educationContent } from '../educationContent'
+import ConstellationNav from './ConstellationNav'
 import './EducationPage.css'
 
 const landmarkColumns = 75
@@ -106,6 +108,10 @@ function drawLandmark(
   }
   put(11, 8, '✦', '#a898c8')
   put(59, 6, '✦', '#c8d4ff')
+  for (const [fraction, y] of [[0.06, 3], [0.22, 14], [0.39, 1], [0.67, 12], [0.93, 5]]) {
+    const column = Math.floor((columns - 1) * fraction)
+    if (!cells.has(y * columns + column)) put(column - sideMargin, y, '·', '#68739c')
+  }
 
   // Low wings behind the taller central block.
   for (const left of wingStarts) {
@@ -290,14 +296,47 @@ function EducationPage() {
 
   return (
     <main className="education-page">
-      <div className="education-page__frame">
-        <canvas
-          ref={canvasRef}
-          className="education-page__landmark"
-          role="img"
-          aria-label="Block-character illustration of a stone campus landmark at night, with a red-and-white flag, evergreens, and a cobblestone path leading from the entrance."
-        />
+      <div className="education-page__hero">
+        <header className="education-page__intro">
+          <h1>{educationContent.school}</h1>
+          <p className="education-page__summary">
+            {educationContent.degree}{' '}
+            <span className="education-page__dates">
+              <span aria-hidden="true">·</span> {educationContent.dates}
+            </span>
+          </p>
+          <p className="education-page__gpa">GPA: <strong>{educationContent.gpa}</strong></p>
+          <ul className="education-page__honours" aria-label="Honours and scholarships">
+            {educationContent.honours.map(({ title, note }) => (
+              <li key={title}>
+                {title}{note && <span className="education-page__honour-note"> ({note})</span>}
+              </li>
+            ))}
+          </ul>
+          <a className="education-page__details-link" href="#education-details">
+            Education details <span aria-hidden="true">↓</span>
+          </a>
+        </header>
+        <ConstellationNav className="education-page__nav" currentPage="education" />
+        <div className="education-page__scene">
+          <div className="education-page__frame">
+            <canvas
+              ref={canvasRef}
+              className="education-page__landmark"
+              role="img"
+              aria-label="Block-character illustration of a stone campus landmark at night, with a red-and-white flag, evergreens, and a cobblestone path leading from the entrance."
+            />
+          </div>
+        </div>
       </div>
+      <section className="education-page__details" id="education-details" aria-labelledby="education-details-title">
+        <div className="education-page__prose">
+          <h2 id="education-details-title">Education details</h2>
+          {educationContent.paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
     </main>
   )
 }

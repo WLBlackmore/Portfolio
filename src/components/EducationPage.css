@@ -1,16 +1,132 @@
+body:has(.education-page) {
+  overflow-y: auto;
+}
+
 .education-page {
+  background: #02030a;
+}
+
+.education-page__hero {
+  position: relative;
+}
+
+.education-page__intro {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: clamp(2rem, 8svh, 6rem);
+  inset-inline-start: clamp(1.25rem, 6vw, 7rem);
+  max-width: min(42vw, 42rem);
+  text-shadow: 0 2px 20px #02030a;
+}
+
+.education-page__intro h1,
+.education-page__details h2 {
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.education-page__intro h1 {
+  font-size: clamp(2.75rem, 4.6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.education-page__summary {
+  margin: 0.7rem 0 0;
+  color: #e8e0f8;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.education-page__dates {
+  white-space: nowrap;
+}
+
+.education-page__gpa {
+  margin: 0.8rem 0 0;
+  color: #e8e0f8;
+  line-height: 1.5;
+}
+
+.education-page__gpa strong {
+  color: #fff6c0;
+  font-variant-numeric: tabular-nums;
+}
+
+.education-page__honours {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.6rem 0 0;
+  padding-inline-start: 1.1rem;
+  color: #e8e0f8;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.education-page__honours li::marker,
+.education-page__honour-note {
+  color: #b9b8d3;
+}
+
+.education-page__details-link {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: #c8d4ff;
+  font-size: 0.9rem;
+  text-underline-offset: 0.25em;
+}
+
+.education-page__nav.star-nav {
+  inset: clamp(2.5rem, 9svh, 6.75rem) clamp(1.25rem, 6vw, 7rem) auto auto;
+  width: min(36vw, 28rem);
+  height: clamp(7rem, 15svh, 9rem);
+  animation: none;
+}
+
+.education-page__nav .star-nav__lines line {
+  stroke: rgb(200 212 255 / 32%);
+}
+
+.education-page__nav .star-nav__star,
+.education-page__nav .star-nav__label {
+  animation: none;
+}
+
+.education-page__nav .star-nav__item {
+  font-size: 0.875rem;
+}
+
+.education-page__nav .star-nav__item[aria-current='page'] {
+  color: #fff6c0;
+  text-shadow: 0 0 15px rgb(200 212 255 / 70%);
+}
+
+.education-page__nav .star-nav__item[aria-current='page'] .star-nav__star {
+  text-shadow: 0 0 18px var(--star-color);
+}
+
+.education-page__scene {
+  --scene-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: 100svh;
+  height: var(--scene-height);
   padding-block: 1rem;
   place-items: center;
-  background: #02030a;
+  overflow: hidden;
 }
 
 .education-page__frame {
   position: relative;
   width: 100%;
-  height: min(calc((100vw - 2rem) * 512 / 990), calc(74rem * 512 / 990), calc(100svh - clamp(2rem, 19svh, 9rem)));
+  height: min(
+    calc((100vw - 2rem) * 512 / 990),
+    calc(74rem * 512 / 990),
+    calc(var(--scene-height) - clamp(2rem, var(--scene-height) * 0.19, 9rem))
+  );
 }
 
 .education-page__landmark {
@@ -18,5 +134,67 @@
   inset: 0 0 auto;
   display: block;
   width: 100%;
-  height: calc(50% + 50svh);
+  height: calc(50% + var(--scene-height) / 2);
+}
+
+.education-page__details {
+  padding: clamp(3.5rem, 9vw, 8rem) clamp(1.25rem, 6vw, 7rem);
+  background: #0b0c18;
+  color: #e8e0f8;
+}
+
+.education-page__prose {
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+.education-page__details h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+.education-page__prose p {
+  margin: 1.1rem 0 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px), (max-height: 600px) {
+  .education-page__intro {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    padding: 2rem 1.25rem 0.5rem;
+  }
+
+  .education-page__scene {
+    --scene-height: max(65svh, 20rem);
+  }
+
+  .education-page__nav.star-nav {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.25rem;
+    width: auto;
+    height: auto;
+    margin: 0.75rem 1.25rem 0;
+  }
+
+  .education-page__nav .star-nav__lines {
+    display: none;
+  }
+
+  .education-page__nav .star-nav__item {
+    position: static;
+    padding-inline: 0.45rem;
+    transform: none;
+  }
+
+  .education-page__nav .star-nav__item:hover,
+  .education-page__nav .star-nav__item:focus-visible {
+    transform: none;
+  }
 }
