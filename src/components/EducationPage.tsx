@@ -435,6 +435,7 @@ function EducationPage() {
               description="A scrolling chart of simulated prices with green and red candlesticks, volume bars, and a price marker for the newest candle."
             />
           </article>
+          <p className="education-page__projects-note">More projects to come.</p>
         </div>
       </section>
     </main>

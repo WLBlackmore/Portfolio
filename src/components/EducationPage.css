@@ -278,6 +278,12 @@ body:has(.education-page) {
   padding: clamp(0.65rem, 1.4vw, 1.15rem);
 }
 
+.education-page__projects-note {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  color: #b9b8d3;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 760px) {
   .education-page__details-layout {
     grid-template-areas: 'prose' 'photos';
