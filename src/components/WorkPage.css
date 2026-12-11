@@ -1,0 +1,39 @@
+.work-page {
+  position: relative;
+  display: flow-root;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #02030a;
+}
+
+.work-page__intro {
+  position: relative;
+  z-index: 1;
+  margin: clamp(2rem, 8svh, 6rem) clamp(1.25rem, 6vw, 7rem) 0;
+  width: fit-content;
+  text-shadow: 0 2px 20px #02030a;
+}
+
+.work-page__intro h1 {
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.work-page__intro p {
+  margin: 0.75rem 0 0;
+  color: #e8e0f8;
+  font-size: 1rem;
+}
+
+.work-page__scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

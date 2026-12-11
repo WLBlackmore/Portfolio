@@ -99,35 +99,6 @@ body:has(.education-page) {
   margin-top: 0;
 }
 
-.education-page__nav.star-nav {
-  inset: clamp(2.5rem, 9svh, 6.75rem) clamp(1.25rem, 6vw, 7rem) auto auto;
-  width: min(36vw, 28rem);
-  height: clamp(7rem, 15svh, 9rem);
-  animation: none;
-}
-
-.education-page__nav .star-nav__lines line {
-  stroke: rgb(200 212 255 / 32%);
-}
-
-.education-page__nav .star-nav__star,
-.education-page__nav .star-nav__label {
-  animation: none;
-}
-
-.education-page__nav .star-nav__item {
-  font-size: 0.875rem;
-}
-
-.education-page__nav .star-nav__item[aria-current='page'] {
-  color: #fff6c0;
-  text-shadow: 0 0 15px rgb(200 212 255 / 70%);
-}
-
-.education-page__nav .star-nav__item[aria-current='page'] .star-nav__star {
-  text-shadow: 0 0 18px var(--star-color);
-}
-
 .education-page__scene {
   --scene-height: 100svh;
   display: grid;
@@ -307,30 +278,4 @@ body:has(.education-page) {
     --scene-height: max(65svh, 20rem);
   }
 
-  .education-page__nav.star-nav {
-    position: relative;
-    inset: auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 0.25rem;
-    width: auto;
-    height: auto;
-    margin: 0.75rem 1.25rem 0;
-  }
-
-  .education-page__nav .star-nav__lines {
-    display: none;
-  }
-
-  .education-page__nav .star-nav__item {
-    position: static;
-    padding-inline: 0.45rem;
-    transform: none;
-  }
-
-  .education-page__nav .star-nav__item:hover,
-  .education-page__nav .star-nav__item:focus-visible {
-    transform: none;
-  }
 }

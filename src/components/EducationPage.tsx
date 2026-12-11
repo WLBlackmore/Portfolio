@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { starAppearance } from '../lib/starTwinkle'
 import createCandlestickChart, { meta as candlestickMeta } from '../animations/candlestick-chart.js'
 import createNeuralForwardPass, { meta as neuralMeta } from '../animations/neural-forward-pass.js'
 import { educationContent } from '../educationContent'
@@ -102,10 +103,8 @@ function drawLandmark(
   }
 
   const drawStar = (x: number, y: number, glyph: string, color: string, phase: number) => {
-    const pulse = skyTime === null ? 0 : Math.sin(skyTime * 2.2 + phase)
-    if (pulse > 0.82) put(x, y, glyph === '·' ? '•' : '✦', '#c8d4ff')
-    else if (pulse < -0.82) put(x, y, '·', '#505a7b')
-    else put(x, y, glyph, color)
+    const star = starAppearance(glyph, color, phase, skyTime)
+    put(x, y, star.glyph, star.color)
   }
 
   for (let i = 0; i < starCount; i++) {
@@ -346,7 +345,7 @@ function EducationPage() {
             Education details <span aria-hidden="true">↓</span>
           </a>
         </header>
-        <ConstellationNav className="education-page__nav" currentPage="education" />
+        <ConstellationNav className="star-nav--compact" currentPage="education" />
         <div className="education-page__scene">
           <div className="education-page__frame">
             <canvas

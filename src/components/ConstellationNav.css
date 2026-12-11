@@ -138,6 +138,64 @@
   --star-color: #ffd097;
 }
 
+.star-nav--compact.star-nav {
+  inset: clamp(2.5rem, 9svh, 6.75rem) clamp(1.25rem, 6vw, 7rem) auto auto;
+  width: min(36vw, 28rem);
+  height: clamp(7rem, 15svh, 9rem);
+  animation: none;
+}
+
+.star-nav--compact .star-nav__lines line {
+  stroke: rgb(200 212 255 / 32%);
+}
+
+.star-nav--compact .star-nav__star,
+.star-nav--compact .star-nav__label {
+  animation: none;
+}
+
+.star-nav--compact .star-nav__item {
+  font-size: 0.875rem;
+}
+
+.star-nav--compact .star-nav__item[aria-current='page'] {
+  color: #fff6c0;
+  text-shadow: 0 0 15px rgb(200 212 255 / 70%);
+}
+
+.star-nav--compact .star-nav__item[aria-current='page'] .star-nav__star {
+  text-shadow: 0 0 18px var(--star-color);
+}
+
+@media (max-width: 850px), (max-height: 600px) {
+  .star-nav--compact.star-nav {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.25rem;
+    width: auto;
+    height: auto;
+    margin: 0.75rem 1.25rem 0;
+  }
+
+  .star-nav--compact .star-nav__lines {
+    display: none;
+  }
+
+  .star-nav--compact .star-nav__item {
+    position: static;
+    padding-inline: 0.45rem;
+    transform: none;
+  }
+
+  .star-nav--compact .star-nav__item:hover,
+  .star-nav--compact .star-nav__item:focus-visible {
+    transform: none;
+  }
+}
+
 @keyframes star-nav-reveal {
   from {
     opacity: 0;
