@@ -82,6 +82,17 @@ body:has(.education-page) {
   text-underline-offset: 0.25em;
 }
 
+.education-page__project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin-top: 1.2rem;
+}
+
+.education-page__project-links .education-page__project-link {
+  margin-top: 0;
+}
+
 .education-page__nav.star-nav {
   inset: clamp(2.5rem, 9svh, 6.75rem) clamp(1.25rem, 6vw, 7rem) auto auto;
   width: min(36vw, 28rem);

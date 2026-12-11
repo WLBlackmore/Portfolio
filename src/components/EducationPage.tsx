@@ -402,9 +402,20 @@ function EducationPage() {
               The market-neutral strategy achieved an <strong>annualized Sharpe ratio of 2.096 with an estimated holding period of 1.23 trading days</strong> in a held-out
               backtest from 2011 to 2013.
             </p>
-            <a className="education-page__project-link" href="https://github.com/WLBlackmore/ECSE-551-A1">
-              View on GitHub <span aria-hidden="true">↗</span>
-            </a>
+            <div className="education-page__project-links">
+              <a className="education-page__project-link" href="https://github.com/WLBlackmore/ECSE-551-A1">
+                View on GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                className="education-page__project-link"
+                href="/reports/education/ForecastingReport.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View report (opens in a new tab)"
+              >
+                View Report <span aria-hidden="true">↗</span>
+              </a>
+            </div>
             <GridAnimation
               createAnimation={createCandlestickChart}
               meta={candlestickMeta}
