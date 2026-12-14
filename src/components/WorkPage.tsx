@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { createHotelMapScene } from '../hotelMapScene'
-import { workContent } from '../workContent'
+import { hotelMapIntro, workContent } from '../workContent'
 import { drawWorkScene, vehicleSceneHeight, workSceneHeight, workSceneWidth } from '../workScene'
 import ConstellationNav from './ConstellationNav'
 import './WorkPage.css'
 
 function WorkPage() {
-  const [company, setCompany] = useState<'versaterm' | 'hotelmap'>('versaterm')
+  const [company, setCompany] = useState<'hotelmap' | 'versaterm'>('hotelmap')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const detailsRef = useRef<HTMLDialogElement>(null)
 
@@ -86,11 +86,11 @@ function WorkPage() {
     <main className="work-page">
       <header className="work-page__intro">
         <div className="work-page__companies" role="group" aria-label="Work experiences">
-          <button type="button" aria-pressed={company === 'versaterm'} onClick={() => setCompany('versaterm')}>
-            Versaterm
-          </button>
           <button type="button" aria-pressed={company === 'hotelmap'} onClick={() => setCompany('hotelmap')}>
             HotelMap
+          </button>
+          <button type="button" aria-pressed={company === 'versaterm'} onClick={() => setCompany('versaterm')}>
+            Versaterm
           </button>
         </div>
         {company === 'versaterm' ? (
@@ -106,11 +106,17 @@ function WorkPage() {
               aria-controls="work-details"
               onClick={() => detailsRef.current?.showModal()}
             >
-              View co-op details
+              View details
             </button>
           </div>
         ) : (
-          <h1 key={company} className="work-page__company">HotelMap</h1>
+          <div key={company} className="work-page__company work-page__company--hotelmap">
+            <h1><a className="work-page__company-link" href={hotelMapIntro.companyUrl}>{hotelMapIntro.company}</a></h1>
+            <p className="work-page__role">{hotelMapIntro.role}</p>
+            <p className="work-page__role-meta">{hotelMapIntro.dates} · {hotelMapIntro.location}</p>
+            <p className="work-page__role-summary">{hotelMapIntro.summary}</p>
+            <p className="work-page__role-summary">{hotelMapIntro.engagements}</p>
+          </div>
         )}
       </header>
       <ConstellationNav className="star-nav--compact" currentPage="work" />

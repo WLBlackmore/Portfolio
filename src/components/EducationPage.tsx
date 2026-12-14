@@ -364,6 +364,7 @@ function EducationPage() {
             {educationContent.paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
+            <p>(P.S. I’m very excited to get my <a href="https://en.wikipedia.org/wiki/Iron_Ring">Iron Ring</a> in the spring.)</p>
           </div>
           <div className="education-page__photos">
             {educationContent.photos.map(({ src, alt, caption }) => (

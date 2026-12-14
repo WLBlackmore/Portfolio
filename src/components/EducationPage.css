@@ -79,6 +79,11 @@ body:has(.education-page) {
   color: #b9b8d3;
 }
 
+.education-page__prose a {
+  color: #c8d4ff;
+  text-underline-offset: 0.2em;
+}
+
 .education-page__details-link,
 .education-page__project-link {
   display: inline-block;
