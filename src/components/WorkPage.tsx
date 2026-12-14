@@ -1,26 +1,28 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createHotelMapScene } from '../hotelMapScene'
 import { workContent } from '../workContent'
-import { drawWorkScene, workSceneHeight, workSceneWidth } from '../workScene'
+import { drawWorkScene, vehicleSceneHeight, workSceneHeight, workSceneWidth } from '../workScene'
 import ConstellationNav from './ConstellationNav'
 import './WorkPage.css'
 
 function WorkPage() {
+  const [company, setCompany] = useState<'versaterm' | 'hotelmap'>('versaterm')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const detailsRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
-    if (!canvas || !context) return
+    if (!canvas?.parentElement || !context) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let sceneSize: { width: number; height: number } | undefined
+    const drawScene = company === 'hotelmap' ? createHotelMapScene() : drawWorkScene
+    let drawFrame: ((seconds: number | null) => void) | undefined
     let frame = 0
     let previousFrame = -Infinity
 
     const redraw = (time = performance.now()) => {
-      if (!sceneSize) return
-      drawWorkScene(context, sceneSize.width, sceneSize.height, reducedMotion.matches ? null : time / 1000)
+      drawFrame?.(reducedMotion.matches ? null : time / 1000)
     }
 
     const animate = (time: number) => {
@@ -40,22 +42,36 @@ function WorkPage() {
       }
     }
 
-    const observer = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect
+    // Measure the text once per layout change, outside the animation loop.
+    const overlays = Array.from(canvas.parentElement.querySelectorAll('.work-page__intro, .star-nav'))
+    const observer = new ResizeObserver(() => {
+      const { width, height, left, top } = canvas.getBoundingClientRect()
       if (!width || !height) return
 
+      const bounds = overlays.map(element => element.getBoundingClientRect())
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
-      const scale = Math.min(width / workSceneWidth, height / workSceneHeight)
+      let scale = Math.min(width / workSceneWidth, height / workSceneHeight)
+      if (company === 'versaterm') {
+        const spaceBelowText = top + height - Math.max(...bounds.map(box => box.bottom))
+        scale = Math.min(scale, Math.max(height / 3, spaceBelowText) / vehicleSceneHeight)
+      }
       const sceneWidth = width / scale
       const sceneHeight = height / scale
       canvas.width = Math.round(width * pixelRatio)
       canvas.height = Math.round(height * pixelRatio)
       context.setTransform(canvas.width / sceneWidth, 0, 0, canvas.height / sceneHeight, 0, 0)
-      sceneSize = { width: sceneWidth, height: sceneHeight }
+      const behindText = (x: number, y: number) => {
+        const px = left + x * scale
+        const py = top + y * scale
+        return bounds.some(box => px >= box.left - 16 && px <= box.right + 16
+          && py >= box.top - 16 && py <= box.bottom + 16)
+      }
+      drawFrame = seconds => drawScene(context, sceneWidth, sceneHeight, seconds, behindText)
       redraw()
     })
 
     observer.observe(canvas)
+    overlays.forEach(element => observer.observe(element))
     reducedMotion.addEventListener('change', syncMotion)
     syncMotion()
 
@@ -64,31 +80,48 @@ function WorkPage() {
       reducedMotion.removeEventListener('change', syncMotion)
       window.cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [company])
 
   return (
     <main className="work-page">
       <header className="work-page__intro">
-        <h1><a className="work-page__company-link" href={workContent.companyUrl}>{workContent.company}</a></h1>
-        <p className="work-page__role">{workContent.role}</p>
-        <p className="work-page__role-meta">{workContent.dates} · {workContent.location}</p>
-        <p className="work-page__role-summary">{workContent.summary}</p>
-        <button
-          className="work-page__details-trigger"
-          type="button"
-          aria-haspopup="dialog"
-          aria-controls="work-details"
-          onClick={() => detailsRef.current?.showModal()}
-        >
-          View co-op details
-        </button>
+        <div className="work-page__companies" role="group" aria-label="Work experiences">
+          <button type="button" aria-pressed={company === 'versaterm'} onClick={() => setCompany('versaterm')}>
+            Versaterm
+          </button>
+          <button type="button" aria-pressed={company === 'hotelmap'} onClick={() => setCompany('hotelmap')}>
+            HotelMap
+          </button>
+        </div>
+        {company === 'versaterm' ? (
+          <div key={company} className="work-page__company">
+            <h1><a className="work-page__company-link" href={workContent.companyUrl}>{workContent.company}</a></h1>
+            <p className="work-page__role">{workContent.role}</p>
+            <p className="work-page__role-meta">{workContent.dates} · {workContent.location}</p>
+            <p className="work-page__role-summary">{workContent.summary}</p>
+            <button
+              className="work-page__details-trigger"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="work-details"
+              onClick={() => detailsRef.current?.showModal()}
+            >
+              View co-op details
+            </button>
+          </div>
+        ) : (
+          <h1 key={company} className="work-page__company">HotelMap</h1>
+        )}
       </header>
       <ConstellationNav className="star-nav--compact" currentPage="work" />
       <canvas
+        key={company}
         ref={canvasRef}
         className="work-page__scene"
         role="img"
-        aria-label="A block-character fire truck and police cruiser with pulsing roof lights sit on a city road beneath twinkling stars."
+        aria-label={company === 'hotelmap'
+          ? 'A brick London hotel beneath twinkling stars, with glowing windows, a streetlamp and a red telephone box reflected in wet pavement.'
+          : 'A fire truck and police cruiser flank a streetlamp beneath twinkling stars. Their red and blue lights reflect on the road.'}
       />
       <dialog ref={detailsRef} id="work-details" className="work-page__dialog" aria-labelledby="work-details-title">
         <header className="work-page__dialog-header">

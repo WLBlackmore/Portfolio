@@ -14,6 +14,30 @@
   text-shadow: 0 2px 20px #02030a;
 }
 
+.work-page__companies {
+  display: flex;
+  gap: 1.15rem;
+  margin-bottom: 0.8rem;
+}
+
+.work-page__companies button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: #b9b8d3;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.work-page__companies button:hover,
+.work-page__companies button[aria-pressed='true'] {
+  border-bottom-color: #c8d4ff;
+  color: #fff6c0;
+}
+
 .work-page__intro h1 {
   margin: 0;
   color: #fff6c0;
@@ -81,6 +105,35 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-page__company,
+  .work-page__scene {
+    animation: company-fade 280ms ease-out;
+  }
+}
+
+@keyframes company-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* When the constellation becomes a row of links, keep the scene below it. */
+@media (max-width: 850px), (max-height: 600px) {
+  .work-page {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    overflow-y: auto;
+  }
+
+  .work-page__scene {
+    position: static;
+    flex: 1;
+    min-height: 12rem;
+    height: 0;
+  }
 }
 
 .work-page__dialog {
