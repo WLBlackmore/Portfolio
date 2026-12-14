@@ -143,12 +143,12 @@
 }
 
 .work-page__dialog {
-  --work-dialog-padding-block: clamp(1rem, 2.5dvh, 1.4rem);
+  --work-dialog-padding-block: clamp(1.25rem, 3dvh, 1.85rem);
   --work-dialog-padding-inline: clamp(1.25rem, 3vw, 2.25rem);
   inset: 0;
-  width: min(100% - 2rem, 54rem);
+  width: min(100% - 2rem, 57rem);
   max-width: none;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - 1rem);
   margin: auto;
   padding: 0;
   overflow: auto;
@@ -258,6 +258,16 @@
   font-size: 0.85rem;
 }
 
+@media (min-width: 601px) {
+  .work-page__dialog {
+    --work-dialog-padding-block: clamp(1.5rem, 3.8dvh, 2.2rem);
+  }
+
+  .work-page__dialog-content {
+    gap: clamp(1.2rem, 3dvh, 1.65rem);
+  }
+}
+
 @media (max-width: 600px) {
   .work-page__dialog {
     width: 100%;
@@ -267,4 +277,80 @@
     border: 0;
     border-radius: 0;
   }
+}
+
+.work-page__timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: linear-gradient(#39425c, #39425c) center 0.45rem / 66.67% 1px no-repeat;
+}
+
+.work-page__timeline button,
+.work-page__role-controls button {
+  background: transparent;
+  border: 0;
+  color: #c8d4ff;
+  cursor: pointer;
+  font: inherit;
+  min-height: 2.75rem;
+}
+
+.work-page__timeline button {
+  position: relative;
+  padding: 1.15rem 0.2rem 0.35rem;
+  font-size: 0.85rem;
+}
+
+.work-page__timeline button::before {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid #8390ac;
+  background: #101422;
+}
+
+.work-page__timeline button[aria-pressed='true'] {
+  color: #fff6c0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.work-page__timeline button[aria-pressed='true']::before {
+  background: #ffd097;
+  border-color: #ffd097;
+}
+
+.work-page__dialog[data-company='hotelmap'][open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+@media (min-width: 601px) {
+  .work-page__dialog[data-company='hotelmap'] {
+    height: min(92dvh, 52rem);
+  }
+}
+
+.work-page__dialog[data-company='hotelmap'] .work-page__dialog-content {
+  align-content: start;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.work-page__role-controls {
+  display: flex;
+  margin-inline: var(--work-dialog-padding-inline);
+  padding-block: 0.4rem;
+  justify-content: space-between;
+  border-top: 1px solid #39425c;
+}
+
+.work-page__role-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }

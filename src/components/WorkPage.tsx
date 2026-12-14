@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createHotelMapScene } from '../hotelMapScene'
-import { hotelMapIntro, workContent } from '../workContent'
+import { hotelMapIntro, hotelMapTimeline, workContent } from '../workContent'
 import { drawWorkScene, vehicleSceneHeight, workSceneHeight, workSceneWidth } from '../workScene'
 import ConstellationNav from './ConstellationNav'
 import './WorkPage.css'
@@ -9,6 +9,7 @@ function WorkPage() {
   const [company, setCompany] = useState<'hotelmap' | 'versaterm'>('hotelmap')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const detailsRef = useRef<HTMLDialogElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -82,6 +83,15 @@ function WorkPage() {
     }
   }, [company])
 
+  const [roleIndex, setRoleIndex] = useState(0)
+  const detail = company === 'hotelmap' ? hotelMapTimeline[roleIndex] : workContent
+  const selectRole = (index: number) => {
+    setRoleIndex(index)
+    detailsRef.current?.scrollTo(0, 0)
+    contentRef.current?.scrollTo(0, 0)
+  }
+  const experience = company === 'hotelmap' ? hotelMapIntro : workContent
+
   return (
     <main className="work-page">
       <header className="work-page__intro">
@@ -93,31 +103,25 @@ function WorkPage() {
             Versaterm
           </button>
         </div>
-        {company === 'versaterm' ? (
-          <div key={company} className="work-page__company">
-            <h1><a className="work-page__company-link" href={workContent.companyUrl}>{workContent.company}</a></h1>
-            <p className="work-page__role">{workContent.role}</p>
-            <p className="work-page__role-meta">{workContent.dates} · {workContent.location}</p>
-            <p className="work-page__role-summary">{workContent.summary}</p>
-            <button
-              className="work-page__details-trigger"
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="work-details"
-              onClick={() => detailsRef.current?.showModal()}
-            >
-              View details
-            </button>
-          </div>
-        ) : (
-          <div key={company} className="work-page__company work-page__company--hotelmap">
-            <h1><a className="work-page__company-link" href={hotelMapIntro.companyUrl}>{hotelMapIntro.company}</a></h1>
-            <p className="work-page__role">{hotelMapIntro.role}</p>
-            <p className="work-page__role-meta">{hotelMapIntro.dates} · {hotelMapIntro.location}</p>
-            <p className="work-page__role-summary">{hotelMapIntro.summary}</p>
-            <p className="work-page__role-summary">{hotelMapIntro.engagements}</p>
-          </div>
-        )}
+        <div key={company} className={company === 'hotelmap' ? 'work-page__company work-page__company--hotelmap' : 'work-page__company'}>
+          <h1><a className="work-page__company-link" href={experience.companyUrl}>{experience.company}</a></h1>
+          <p className="work-page__role">{experience.role}</p>
+          <p className="work-page__role-meta">{experience.dates} · {experience.location}</p>
+          <p className="work-page__role-summary">{experience.summary}</p>
+          {company === 'hotelmap' && <p className="work-page__role-summary">{hotelMapIntro.engagements}</p>}
+          <button
+            className="work-page__details-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="work-details"
+            onClick={() => {
+              selectRole(0)
+              detailsRef.current?.showModal()
+            }}
+          >
+            View details
+          </button>
+        </div>
       </header>
       <ConstellationNav className="star-nav--compact" currentPage="work" />
       <canvas
@@ -129,37 +133,52 @@ function WorkPage() {
           ? 'A brick London hotel beneath twinkling stars, with glowing windows, a streetlamp and a red telephone box reflected in wet pavement.'
           : 'A fire truck and police cruiser flank a streetlamp beneath twinkling stars. Their red and blue lights reflect on the road.'}
       />
-      <dialog ref={detailsRef} id="work-details" className="work-page__dialog" aria-labelledby="work-details-title">
+      <dialog ref={detailsRef} id="work-details" className="work-page__dialog" data-company={company} aria-labelledby="work-details-title">
         <header className="work-page__dialog-header">
           <div>
             <h2 id="work-details-title">
-              <a className="work-page__company-link" href={workContent.companyUrl}>{workContent.company}</a>
+              <a className="work-page__company-link" href={experience.companyUrl}>{experience.company}</a>
             </h2>
-            <p className="work-page__role">{workContent.role}</p>
-            <p className="work-page__role-meta">{workContent.dates} · {workContent.location}</p>
+            <p className="work-page__role">{detail.role}</p>
+            <p className="work-page__role-meta">{detail.dates} · {experience.location}{company === 'hotelmap' && ` · ${hotelMapTimeline[roleIndex].arrangement}`}</p>
           </div>
           <button className="work-page__dialog-close" type="button" onClick={() => detailsRef.current?.close()}>
             Close <span aria-hidden="true">×</span>
           </button>
         </header>
-        <div className="work-page__dialog-content">
+        <div ref={contentRef} className="work-page__dialog-content">
+          {company === 'hotelmap' && (
+            <div className="work-page__timeline" role="group" aria-label="Choose a HotelMap engagement">
+              {hotelMapTimeline.map((entry, index) => (
+                <button key={entry.label} type="button" aria-pressed={roleIndex === index} onClick={() => selectRole(index)}>
+                  {entry.label}
+                </button>
+              ))}
+            </div>
+          )}
           <section aria-labelledby="work-overview-title">
             <h3 id="work-overview-title">What I worked on</h3>
-            <p>{workContent.overview}</p>
+            <p>{detail.overview}</p>
           </section>
           <section aria-labelledby="work-contributions-title">
             <h3 id="work-contributions-title">Contributions</h3>
             <ul className="work-page__contributions">
-              {workContent.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+              {detail.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
             </ul>
           </section>
           <section aria-labelledby="work-technologies-title">
             <h3 id="work-technologies-title">Technologies</h3>
             <ul className="work-page__technologies">
-              {workContent.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+              {detail.technologies.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
           </section>
         </div>
+        {company === 'hotelmap' && (
+          <div className="work-page__role-controls">
+            <button type="button" disabled={roleIndex === 0} onClick={() => selectRole(roleIndex - 1)}>← Next role</button>
+            <button type="button" disabled={roleIndex === hotelMapTimeline.length - 1} onClick={() => selectRole(roleIndex + 1)}>Previous role →</button>
+          </div>
+        )}
       </dialog>
     </main>
   )
