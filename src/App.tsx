@@ -18,9 +18,7 @@ function App() {
   if (path === '/') return <CampfireAnimation />
   if (page?.slug === 'work') return <WorkPage />
   if (page?.slug === 'education') return <EducationPage />
-  if (page) return <PlaceholderPage />
-
-  return <PlaceholderPage />
+  return <PlaceholderPage currentPage={page?.slug} />
 }
 
 export default App
