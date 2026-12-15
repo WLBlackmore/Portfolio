@@ -156,22 +156,28 @@ function WorkPage() {
               ))}
             </div>
           )}
-          <section aria-labelledby="work-overview-title">
-            <h3 id="work-overview-title">What I worked on</h3>
+          {detail.contributions && detail.technologies ? (
+            <>
+              <section aria-labelledby="work-overview-title">
+                <h3 id="work-overview-title">What I worked on</h3>
+                <p>{detail.overview}</p>
+              </section>
+              <section aria-labelledby="work-contributions-title">
+                <h3 id="work-contributions-title">Contributions</h3>
+                <ul className="work-page__contributions">
+                  {detail.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+                </ul>
+              </section>
+              <section aria-labelledby="work-technologies-title">
+                <h3 id="work-technologies-title">Technologies</h3>
+                <ul className="work-page__technologies">
+                  {detail.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                </ul>
+              </section>
+            </>
+          ) : (
             <p>{detail.overview}</p>
-          </section>
-          <section aria-labelledby="work-contributions-title">
-            <h3 id="work-contributions-title">Contributions</h3>
-            <ul className="work-page__contributions">
-              {detail.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
-            </ul>
-          </section>
-          <section aria-labelledby="work-technologies-title">
-            <h3 id="work-technologies-title">Technologies</h3>
-            <ul className="work-page__technologies">
-              {detail.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-            </ul>
-          </section>
+          )}
         </div>
         {company === 'hotelmap' && (
           <div className="work-page__role-controls">
