@@ -102,7 +102,6 @@ export default function create() {
     // layer labels
     const LBL = ["row sums", "hidden 1", "hidden 2", "softmax"];
     LBL.forEach((s, l) => g.text(LX[l] - (s.length >> 1), 28, s, lit(l) ? "0" : "b"));
-    g.text(LX[1] - 3, 1, "ReLU-ish", "b");
     // outputs
     const op = clamp((st - 2.9) / 0.6);
     CLASSES.forEach((c, k) => {

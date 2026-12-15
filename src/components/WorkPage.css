@@ -1,0 +1,356 @@
+.work-page {
+  position: relative;
+  display: flow-root;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #02030a;
+}
+
+.work-page__intro {
+  position: relative;
+  z-index: 1;
+  margin: clamp(2rem, 8svh, 6rem) clamp(1.25rem, 6vw, 7rem) 0;
+  width: fit-content;
+  text-shadow: 0 2px 20px #02030a;
+}
+
+.work-page__companies {
+  display: flex;
+  gap: 1.15rem;
+  margin-bottom: 0.8rem;
+}
+
+.work-page__companies button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: #b9b8d3;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.work-page__companies button:hover,
+.work-page__companies button[aria-pressed='true'] {
+  border-bottom-color: #c8d4ff;
+  color: #fff6c0;
+}
+
+.work-page__intro h1 {
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.work-page__company-link {
+  color: inherit;
+  text-decoration: none;
+  text-decoration-thickness: 0.035em;
+  text-underline-offset: 0.13em;
+}
+
+.work-page__company-link:hover,
+.work-page__company-link:focus-visible {
+  text-decoration-line: underline;
+}
+
+.work-page__role {
+  margin: 0.75rem 0 0;
+  color: #e8e0f8;
+  font-size: 1rem;
+}
+
+.work-page__role-meta {
+  margin: 0.4rem 0 0;
+  color: #b9b8d3;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.work-page__role-summary {
+  max-width: 46ch;
+  margin: 0.85rem 0 0;
+  color: #e8e0f8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (width > 850px) and (height > 600px) {
+  .work-page__company--hotelmap {
+    max-width: max(25vw, 42vw - 17svh);
+  }
+}
+
+.work-page__details-trigger {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c8d4ff;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.work-page__details-trigger:hover {
+  color: #fff6c0;
+}
+
+.work-page__scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-page__company,
+  .work-page__scene {
+    animation: company-fade 280ms ease-out;
+  }
+}
+
+@keyframes company-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* When the constellation becomes a row of links, keep the scene below it. */
+@media (max-width: 850px), (max-height: 600px) {
+  .work-page {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    overflow-y: auto;
+  }
+
+  .work-page__scene {
+    position: static;
+    flex: 1;
+    min-height: 12rem;
+    height: 0;
+  }
+}
+
+.work-page__dialog {
+  --work-dialog-padding-block: clamp(1.25rem, 3dvh, 1.85rem);
+  --work-dialog-padding-inline: clamp(1.25rem, 3vw, 2.25rem);
+  inset: 0;
+  width: min(100% - 2rem, 57rem);
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #53617b #0d101e;
+  border: 1px solid #39425c;
+  border-radius: 0.5rem;
+  background: #0d101e;
+  color: #e8e0f8;
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 65%);
+}
+
+.work-page__dialog::backdrop {
+  background: rgb(2 3 10 / 72%);
+  backdrop-filter: blur(8px);
+}
+
+.work-page__dialog-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: var(--work-dialog-padding-block) var(--work-dialog-padding-inline);
+  border-bottom: 1px solid #293147;
+  background: #101422;
+}
+
+.work-page__dialog-header h2,
+.work-page__dialog-content h3 {
+  margin: 0;
+  color: #fff6c0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+.work-page__dialog-header h2 {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.work-page__dialog-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #39425c;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #c8d4ff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.work-page__dialog-close:hover {
+  border-color: #c8d4ff;
+  color: #fff6c0;
+}
+
+.work-page__dialog-content {
+  display: grid;
+  gap: clamp(1rem, 2.5dvh, 1.4rem);
+  padding: var(--work-dialog-padding-block) var(--work-dialog-padding-inline);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.work-page__dialog-content h3 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.work-page__dialog-content p,
+.work-page__dialog-content ul {
+  margin: 0.55rem 0 0;
+}
+
+.work-page__contributions {
+  display: grid;
+  gap: 0.35rem;
+  padding-inline-start: 1.25rem;
+}
+
+.work-page__contributions li::marker {
+  color: #c8d4ff;
+}
+
+.work-page__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.work-page__technologies li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid #39425c;
+  border-radius: 0.25rem;
+  color: #c8d4ff;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 601px) {
+  .work-page__dialog {
+    --work-dialog-padding-block: clamp(1.5rem, 3.8dvh, 2.2rem);
+  }
+
+  .work-page__dialog-content {
+    gap: clamp(1.2rem, 3dvh, 1.65rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .work-page__dialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+.work-page__timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: linear-gradient(#39425c, #39425c) center 0.45rem / 66.67% 1px no-repeat;
+}
+
+.work-page__timeline button,
+.work-page__role-controls button {
+  background: transparent;
+  border: 0;
+  color: #c8d4ff;
+  cursor: pointer;
+  font: inherit;
+  min-height: 2.75rem;
+}
+
+.work-page__timeline button {
+  position: relative;
+  padding: 1.15rem 0.2rem 0.35rem;
+  font-size: 0.85rem;
+}
+
+.work-page__timeline button::before {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid #8390ac;
+  background: #101422;
+}
+
+.work-page__timeline button[aria-pressed='true'] {
+  color: #fff6c0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.work-page__timeline button[aria-pressed='true']::before {
+  background: #ffd097;
+  border-color: #ffd097;
+}
+
+.work-page__dialog[data-company='hotelmap'][open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+@media (min-width: 601px) {
+  .work-page__dialog[data-company='hotelmap'] {
+    height: min(92dvh, 52rem);
+  }
+}
+
+.work-page__dialog[data-company='hotelmap'] .work-page__dialog-content {
+  align-content: start;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.work-page__role-controls {
+  display: flex;
+  margin-inline: var(--work-dialog-padding-inline);
+  padding-block: 0.4rem;
+  justify-content: space-between;
+  border-top: 1px solid #39425c;
+}
+
+.work-page__role-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
